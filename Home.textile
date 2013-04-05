@@ -9,10 +9,10 @@ This project intends to provide a simple (yet not primitive) terminology managem
 * validation (duplicate terms, missing definition, etc.)
 * customizable export formats
 
-The editor is designed to work in two modes: standard user and terminology manager. The standard user is interested in finding terms/entries and checking whether they fit the current use case (comfortable search). The terminology manager on the other hand creates and maintains the terminology, adding/updating entries, terms, definitions etc. wants to provide dumps in different formats.
+The editor is designed to work in two modes: standard user and terminology manager. The standard user is interested in finding terms/entries and checking whether they fit a given context (comfortable search). The terminology manager, on the other hand, creates and maintains the terminology, adding/updating entries, terms, definitions etc., and wants to provide dumps in different formats.
 
 This is why validation and exports are turned off by default. They are not of interest to the standard user.
-A sample entry looks as follows:
+Here is a sample entry:
 <pre><code>Entry app0001 {
   Metadata {
     Status OK
@@ -38,8 +38,8 @@ A sample entry looks as follows:
     Products office
 }</code></pre>
 
-Think of an entry as a concept for which there are different words or phrases (terms) - in different languages as well as in the same one. Goal of a terminology is to collect all these terms and make them available to users. Providing definition, grammatical information, information about usage, the context they can be used in (only with respect to a certain customer or product), possible translations etc.
+Think of an entry as a concept for which there are different words or phrases (terms) - in different languages as well as in the same one. A terminology collects all these terms and make them available to users. Each entry may provide a definition and a number of terms with grammatical information, usage information, the context they can be used in (i. e. customer or product restrictions). Terms from different languages within one entry constitute possible translations for each other.
 
 Have a look at the sample terminology project for a more complete picture.
 
-As everything is stored in text format, you can use your favorite text editor for searching the terminology, but of course the eclipse plugin comes with a bunch of goodies. The most important is the search dialog where you define a search pattern (part of the term/definition/usage information) and which lets you filter further by term status, customer/product to narrow down potential matches.
+As everything is stored in text format, you can use your favorite text editor for searching the terminology, but of course the eclipse plugin comes with a bunch of goodies. Most important is the search dialog where you define a search pattern (part of the term/definition/usage information) and which lets you filter further by term status and customer/product info to narrow down potential matches.
