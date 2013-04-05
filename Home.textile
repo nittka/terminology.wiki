@@ -1,6 +1,6 @@
 See also:
-* [Features](wiki/Features)
-* [For Xtext developers](wiki/For-Xtext-developers)
+* "Features":Features
+* "For Xtext developers":For-Xtext-developers
 
 This project intends to provide a simple (yet not primitive) terminology management tool meeting the following main requirements:
 * text based format (easy version control, diffs in existing development environment)
