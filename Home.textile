@@ -1,0 +1,42 @@
+This project intends to provide a simple (yet not primitive) terminology management tool meeting the following main requirements:
+* text based format (easy version control, diffs in existing development environment)
+* comfortable search for terms (main use case)
+* tool support for creating new terms
+* validation (duplicate terms, missing definition, etc.)
+* customizable export formats
+
+The editor is designed to work in two modes: standard user and terminology manager. The standard user is interested in finding terms/entries and checking whether they fit the current use case (comfortable search). The terminology manager on the other hand creates and maintains the terminology, adding/updating entries, terms, definitions etc. wants to provide dumps in different formats.
+
+This is why validation and exports are turned off by default. They are not of interest to the standard user.
+A sample entry looks as follows:
+<pre><code>
+Entry app0001 {
+  Metadata {
+    Status OK
+    created brm 2013-03-27
+    modified smj 2013-04-05
+  }
+  Definition "a placeholder for variable content in a serial letter"
+  Term "Seriendruckfeld"
+    Status preferred
+    Language de
+    Gr n
+    Products office
+  Term "MergeField"
+    Status permitted
+    Language de
+    Gr n
+    Products office
+    Customers inhouseOnly
+  Term "merge field"
+    Status preferred
+    Language en
+    Gr noun
+    Products office
+}</code></pre>
+
+Think of an entry as a concept for which there are different words or phrases (terms) - in different languages as well as in the same one. Goal of a terminology is to collect all these terms and make them available to users. Providing definition, grammatical information, information about usage, the context they can be used in (only with respect to a certain customer or product), possible translations etc.
+
+Have a look at the sample terminology project for a more complete picture.
+
+As everything is stored in text format, you can use your favorite text editor for searching the terminology, but of course the eclipse plugin comes with a bunch of goodies. The most important is the search dialog where you define a search pattern (part of the term/definition/usage information) and which lets you filter further by term status, customer/product to narrow down potential matches.
