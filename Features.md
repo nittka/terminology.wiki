@@ -13,8 +13,9 @@ There is a terminology specific search dialog (cmd-F3) or Navigate-menue->Termin
 * If the corresponding boxes are checked, the search pattern is matched against the definition of an entry or the usage information of the term as well
 * Only terms with the selected status are retrieved (i.e. at least one of the status should be checked).
 * Customer/product selection (if enabled) are interpreted as follows.
-** If no customer/product is selected, no filtering is done. That is, if no customer is selected, all terms matching the rest of the criteria are shown, the term's customer information is ignored completely.
-** If a customer is selected, a match must reference at least one of the selected ones. The same is true for the customer selection. (That is, if both customers and products are selected, a match must reference one of the customers and one of the products)
+ * If no customer/product is selected, no filtering is done. That is, if no customer is selected, all terms matching the rest of the criteria are shown, the term's customer information is ignored completely.
+ * If a customer is selected, a match must reference at least one of the selected ones. The same is true for the customer selection. (That is, if both customers and products are selected, a match must reference one of the customers and one of the products)
+
 ## Information
 ### Folding
 An entry's metadata, complete term definitions and Feedback blocks (multi-line strings) can be folded. The left editor ruler contains corresponding symbols. In the ruler context menu you find a folding sub menu, where you can collapse all terms of the file, for example. In the folding preference page you can define which regions should be folded on opening the editor.
@@ -37,7 +38,6 @@ Code completion is invoked by ctrl space. Keywords and referrable elements are p
 There are code templates for entry and term. Templates insert not only a single item but a complete structure. Using (shift) tabulator you can navigate between variable parts of the template. The preference page allows to add, modify or delete templates.
 ##Auto formatter
 With shift cmd f you can auto format a file (or a selected section).
-### Templates
 ## Validation
 Validation is primarily interesting for those actually maintaining the terminology. Hence, it is turned off by default. Via the preference page error levels for different type of issues can be configured. The following issues are checked
 * each entry has at most one preferred term per language
