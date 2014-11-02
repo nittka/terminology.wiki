@@ -1,45 +1,27 @@
-See also:
-* "Features":wiki/Features
-* "For Xtext developers":wiki/For-Xtext-developers
+h2. About the Project
+
+A terminology collects terms and make them available to users. Terminology management helps you use terms consistently and avoid misunderstandings.
+
+Think of a terminology entry as the representation of a concept for which there are different words or phrases (terms) in different languages or just in the same one. 
+Each entry may provide a definition and a number of terms with grammatical information, usage information, the context they can be used in (i.e. customer or product restrictions). Terms from different languages within one entry constitute possible translations for each other.
 
 This project intends to provide a simple (yet not primitive) terminology management tool meeting the following main requirements:
+* concept oriented structure
 * text based format (easy version control, diffs in existing development environment)
 * comfortable search for terms (main use case)
 * tool support for creating new terms
 * validation (duplicate terms, missing definition, etc.)
 * customizable export formats
 
-The editor is designed to work in two modes: standard user and terminology manager. The standard user is interested in finding terms/entries and checking whether they fit a given context (comfortable search). The terminology manager, on the other hand, creates and maintains the terminology, adding/updating entries, terms, definitions etc., and wants to provide dumps in different formats.
+The editor is designed to work in two modes: standard user and terminology __manager__. The standard user is interested in finding terms/entries and checking whether they fit a given context (comfortable search). The terminology manager, on the other hand, creates and maintains the terminology, adding/updating entries, terms, definitions etc., and wants to provide dumps in different formats.
 
 This is why validation and exports are turned off by default. They are not of interest to the standard user.
-Here is a sample entry:
-<pre><code>Entry app0001 {
-  Metadata {
-    Status OK
-    created brm 2013-03-27
-    modified smj 2013-04-05
-  }
-  Definition "a placeholder for variable content in a serial letter"
-  Term "Seriendruckfeld"
-    Status preferred
-    Language de
-    Gr n
-    Products office
-  Term "MergeField"
-    Status permitted
-    Language de
-    Gr n
-    Products office
-    Customers inhouseOnly
-  Term "merge field"
-    Status preferred
-    Language en
-    Gr noun
-    Products office
-}</code></pre>
-
-Think of an entry as a concept for which there are different words or phrases (terms) - in different languages as well as in the same one. A terminology collects all these terms and make them available to users. Each entry may provide a definition and a number of terms with grammatical information, usage information, the context they can be used in (i. e. customer or product restrictions). Terms from different languages within one entry constitute possible translations for each other.
-
-Have a look at the sample terminology project for a more complete picture.
 
 As everything is stored in text format, you can use your favorite text editor for searching the terminology, but of course the eclipse plugin comes with a bunch of goodies. Most important is the search dialog where you define a search pattern (part of the term/definition/usage information) and which lets you filter further by term status and customer/product info to narrow down potential matches.
+
+However, not all parties interested in the terminology will work in an Eclipse environment. To make the terminology available to them, exporters can be plugged in providing different output formats. Four example exporters are included
+
+* csv (fallback / to provide word lists to translators)
+* tbx (standard xml format for terminologies)
+* wiki (paste simple word list to your company's wiki)
+* json (raw data to provide a browser based search in your terminology)
