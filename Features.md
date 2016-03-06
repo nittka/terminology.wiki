@@ -40,7 +40,26 @@ The following elements of an entry are references: entry status, author, term la
 ## Code Completion
 Code completion is invoked by ctrl-space. Keywords and referrable elements are proposed in the appropriate places. When using code completion for related entries, you can also start writing a term. When selecting a proposal, the text is replaced by the appropriate entry id.
 
-There are code templates for _entry_ and _term_. Templates insert not only a single item but a complete structure. Using (shift and) tabulator, you can navigate between variable parts of the template. The preference page allows to add, modify or delete templates.
+There are code templates for _Entry_ and _Term_. Templates insert not only a single item but a complete structure. Using (shift) tabulator, you can navigate between variable parts of the template. The preference page (Window->Preferences->Terminology->Templates or via the context menu within the Terminology editor) allows to add, modify or delete templates. Be sure to make heavy use of this feature as it will speed up editing your terminology.
+
+### Template example
+Assume your terms do not generally need products. so your templates for _Entry_ and _Term_ do not include them; but if there are products, then there are mostly one or two. You can use regular code completion for keyword and then the products... or you can create templates that greatly reduce the number of necessary keystrokes. Here is how you could define a template for a list of two products (result: `Products p1, p2`). On the templates preference page create a new template with the following properties.
+
+* Name: p2
+* Context: Keyword 'Products'
+* Automatically insert: checked
+* Description: inserts two products
+* Pattern: Products ${product1:CrossReference('Term.products')}, ${product2:CrossReference('Term.products')}
+
+The context is the place in the file where the template is applicable. You don't want the products template to be proposed if only a new entry is syntactically valid. This template is valid wherever the keyword `Products` is valid. In the proposals list, template proposals have a green bullet and are displayed using the pattern `name - description`.
+
+Automatic insertion causes the template to be applied immediately if it is the only possible proposal. This is where the chosen name comes in handy! If you type `p2` (which is no valid syntax as `Products` is the expected keyword) and invoke code completion, the above template is applied as it is the only applicable proposal.
+
+The pattern is the text inserted if the template is applied. The above pattern makes use of variables (`${variableName}`). Using (shift) tabulator you can navigate between variables when applying a template and type additional text not provided by the template. The same replacement text will be used for all occurrences of the same variable. In the above pattern `product1` and `product2` are the two variables. `:CrossReference('Term.products')` tells the framework to show a dropdown list of elements that are valid cross references for products in a term rather than leaving the text to be inserted completely up to the user.
+
+For one product, use p1 as template name, adapt the description and leave out the comma and the second variable in the pattern. For three, adapt name and description and add append comma and a third variable (be sure to use product3 as variable name), and so on. If you now edit a term and want to add products, you know how many you need, type `p<number>` and invoke code completion. If in your use case the same product combinations occur frequently, write a template with the fixed text rather than using variables.
+
+You can do the same for customers, in which case the context is `Keyword 'Customers'` and the cross reference type is `'Term.customers'`.
 
 ##Auto formatter
 With shift-cmd-f you can auto format a file (or a selected region).
@@ -50,7 +69,7 @@ Validation is primarily interesting for those actually maintaining the terminolo
 * each entry has at most one preferred term per language
 * each entry has at least one preferred term per language (`@MissingPreferredTermOK(nl, jp)` allows to suppress this validation for the selected languages for the annotated entry)
 * entry ids must be unique per terminology
-* the same term may exist only once (`@DuplicateOK` allows to suppress this validation for the annotated term)
+* the same term may exist only once within the same language (`@DuplicateOK` allows to suppress this validation for the annotated term)
 * an entry must have a non-empty definition
 * related entries must reference each other (both ways)
 
