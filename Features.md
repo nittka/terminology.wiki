@@ -67,7 +67,9 @@ With shift-cmd-f you can auto format a file (or a selected region).
 ## Validation
 Validation is primarily interesting for those actually maintaining the terminology. Hence, it is turned off by default. Via the preference page, error levels for different type of issues can be configured. The following issues are checked
 * each entry has at most one preferred term per language
-* each entry has at least one preferred term per language (`@MissingPreferredTermOK(nl, jp)` allows to suppress this validation for the selected languages for the annotated entry)
+* each entry has at least one preferred term per language
+ * `@MissingPreferredTermOK(nl, jp)` allows to suppress this validation for the selected languages for the annotated entry
+ * an option allows globally disabling this check so that languages not used in an entry at all do not raise an issue
 * entry ids must be unique per terminology
 * the same term may exist only once within the same language (`@DuplicateOK` allows to suppress this validation for the annotated term)
 * an entry must have a non-empty definition
