@@ -20,9 +20,10 @@ Or install
 
 In either case, it makes sense to import the `sample.terminology` and `terminology.websearch.scaffold` projects from the [Terminology Project archive](https://github.com/nittka/terminology/archive/master.zip) to get a brief overview over the syntax of the terminology files and play around with the editor features.
 
-When installing the editor via Oomph, the zip-file is automatically copied to your workspace location, so you can import the projects immediately from that archive.
+When installing the editor via Oomph, the zip's contents are copied to your workspace location (`terminologyPluginsFromGithub/terminology-master`) and the sample projects are automatically imported.
+In order to prevent automatic imports after removing the projects from your workspace (without deleting the disk content), rename the `terminology-master` folder.
 
-Use `File->Import ...->General->Existing Projects into Workspace`, then choose `Select archive file` pointing to the downloaded `master.zip`. Deselect all but the last two projects (of course you can also look at the source code of the various other plugins; in particular if you want to write your own exporter).
+If you did not install the editor via Oomph, downlad the project archive zip, use `File->Import ...->General->Existing Projects into Workspace`, then choose `Select archive file` pointing to the downloaded `master.zip`. Deselect all but the last two projects (of course you can also look at the source code of the various other plugins; in particular if you want to write your own exporter).
 
 ### Developing the Terminology editor
 
